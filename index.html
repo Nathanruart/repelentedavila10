@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Repelente Orgânico Cítrico</title>
+
+    <style>
+        .instagram {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+.instagram a {
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+        #lista-carrinho {
+    margin-top: 10px;
+    text-align: left;
+}
+
+.item-carrinho {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 5px;
+    background: #f1f1f1;
+    padding: 5px;
+    border-radius: 5px;
+}
+
+.remover {
+    background: red;
+    color: white;
+    border: none;
+    cursor: pointer;
+    padding: 3px 8px;
+    border-radius: 5px;
+}
+
+     #carrinho {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-weight: bold;
+    background: white;
+    color: #2e7d32;
+    padding: 10px 15px;
+    border-radius: 8px;
+    text-align: left;
+    min-width: 220px;
+}
+
+        header {
+    background-color: #2e7d32;
+    color: white;
+    padding: 20px;
+    position: relative;
+}
+
+.logo {
+    position: absolute;
+    left: 80px;
+    top: 10px;
+}
+
+.logo img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+        
+        .info {
+    background: white;
+    margin: 20px;
+    padding: 20px;
+    border-radius: 10px;
+    line-height: 1.6;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+              }
+
+        .info h2 {
+    color: #2e7d32;
+         }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f5f5f5;
+        }
+
+        header {
+            background-color: #2e7d32;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .instagram a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(45deg, #f9ce34, #ee2a7b, #6228d7);
+    color: white;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.instagram a:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .produto {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .produto img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .produto img:hover {
+            transform: scale(1.05);
+        }
+
+        .preco {
+            color: #2e7d32;
+            font-size: 22px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        button {
+            background-color: #ff9800;
+            border: none;
+            padding: 10px 20px;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #e68900;
+        }
+
+
+        footer {
+            margin-top: 30px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #2e7d32;
+            color: white;
+        }
+
+        /* MODAL (TELA CHEIA) */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            padding-top: 50px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+        }
+
+        .modal-content {
+            display: block;
+            margin: auto;
+            max-width: 90%;
+            max-height: 80%;
+        }
+
+        .fechar {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="instagram">
+    <a href="https://instagram.com/seuusuario" target="_blank">
+        📸 Instagram
+    </a>
+</div>
+
+
+
+    <!-- LOGO -->
+    <div class="logo">
+        <img src="logo img.jpg" alt="Logo Repelente">
+    </div>
+
+    <h1>Repelente Orgânico Cítrico</h1>
+    <p>Proteção natural contra insetos</p>
+    <p>Produto 100% natural</p>
+    
+
+   
+
+   <div id="carrinho">
+    🛒 Carrinho: <span id="qtd">0</span> itens | Total: R$ <span id="total">0.00</span>
+
+    <div id="lista-carrinho"></div>
+</div>
+
+</header>
+
+<section class="container">
+
+    <div class="produto">
+        <img src="file_00000000eb94720eac8706504f7505ba.png" onclick="abrirImagem(this.src)">
+        <h3>Repelente Spray Natural</h3>
+        <p class="preco">R$ 11,99</p>
+        <button onclick="adicionarCarrinho('Repelente Spray Natural', 11.99)">Comprar</button>
+    </div>
+
+    <div class="produto">
+        <img src="1774049751559.jpg" onclick="abrirImagem(this.src)">
+        <h3>Óleo Essencial Cítrico</h3>
+        <p class="preco">R$ 15,99</p>
+       <button onclick="adicionarCarrinho('Óleo Essencial Cítrico', 15.99)">Comprar</button>
+    </div>
+
+    <div class="produto">
+        <img src="1774049721355.jpg" onclick="abrirImagem(this.src)">
+        <h3>Base de Repelente Natural</h3>
+        <p class="preco">R$ 10,99</p>
+        <button onclick="adicionarCarrinho('Base de Repelente Natural', 10.99)">Comprar</button>
+    </div>
+
+    <div class="produto">
+        <img src="file_00000000b000720eafd10b2712c434ff.png" onclick="abrirImagem(this.src)">
+        <h3>Repelente com Casca de Frutas</h3>
+        <p class="preco">R$ 19,99</p>
+        <button onclick="adicionarCarrinho('Repelente com Casca de Frutas', 19.99)">Comprar</button>
+    </div>
+
+</section>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+    <span class="fechar" onclick="fecharModal()">&times;</span>
+    <img class="modal-content" id="imagemModal">
+</div>
+
+<section class="info">
+    <h2>Sobre nossos produtos</h2>
+    <p>
+        Somos o Grupo Repelente da Vila, uma iniciativa comunitária simples e coletiva de uma pequena vila com apenas dez casas no Rio de Janeiro.
+        Transformamos as cascas de frutas cítricas (laranja, limão, tangerina etc.) que seriam descartadas em um repelente natural artesanal, feito de forma caseira e sustentável, sem químicos agressivos.
+
+    </p>
+
+    <p>
+        Para mais informações acesse nosso instagram no canto a direita
+    </p>
+</section>
+
+<footer>
+    <p>© 2026 Repelente da Vila - Todos os direitos reservados</p>
+</footer>
+
+<script>
+    let carrinho = [];
+    let total = 0;
+
+    function adicionarCarrinho(nome, preco) {
+        carrinho.push({ nome, preco });
+        atualizarCarrinho();
+    }
+
+    function removerItem(index) {
+        total -= carrinho[index].preco;
+        carrinho.splice(index, 1);
+        atualizarCarrinho();
+    }
+
+    function atualizarCarrinho() {
+        let lista = document.getElementById("lista-carrinho");
+        lista.innerHTML = "";
+        total = 0;
+
+        carrinho.forEach((item, index) => {
+            total += item.preco;
+
+            lista.innerHTML += `
+                <div class="item-carrinho">
+                    ${item.nome} - R$ ${item.preco.toFixed(2)}
+                    <button class="remover" onclick="removerItem(${index})">X</button>
+                </div>
+            `;
+        });
+
+        document.getElementById("qtd").innerText = carrinho.length;
+        document.getElementById("total").innerText = total.toFixed(2);
+    }
+
+    function abrirImagem(src) {
+        document.getElementById("modal").style.display = "block";
+        document.getElementById("imagemModal").src = src;
+    }
+
+    function fecharModal() {
+        document.getElementById("modal").style.display = "none";
+    }
+</script>
+</body>
+</html>
